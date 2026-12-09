@@ -1,0 +1,6 @@
+# This service has NO third-party runtime dependencies.
+#
+# The API, model inference and all verification scripts use only the Python
+# 3.11+ standard library (http.server, json, math, unittest, urllib, ...).
+# The Docker image therefore does not run `pip install`; this file is kept
+# only so dependency tooling has a conventional entry point.

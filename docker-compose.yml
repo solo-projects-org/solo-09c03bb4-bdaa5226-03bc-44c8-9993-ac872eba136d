@@ -1,0 +1,50 @@
+# The service can be started with:  docker compose up --build
+#
+# Optional end-to-end checks (unit tests + HTTP verification + long-tail
+# sample runner) run with:
+#   docker compose --profile check up --build
+#
+# The default `up` starts only the API on host port 8000.
+
+services:
+  topp-api:
+    build: .
+    image: gsb-sharded-topp:1.0.0
+    container_name: gsb-sharded-topp-api
+    ports:
+      - "8000:8000"
+    environment:
+      - HOST=0.0.0.0
+      - PORT=8000
+      - DEFAULT_SHARD_SIZE=32
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request,sys; r=urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=4); sys.exit(0 if r.status == 200 else 1)"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 5s
+
+  # Optional one-shot black-box contract verification over HTTP.
+  verify-api:
+    image: gsb-sharded-topp:1.0.0
+    build: .
+    profiles: ["check"]
+    depends_on:
+      topp-api:
+        condition: service_healthy
+    command: ["python", "scripts/verify_api.py", "--base-url", "http://topp-api:8000"]
+    restart: "no"
+
+  # Optional long-tail sample runner; writes the result record to the host.
+  long-tail-check:
+    image: gsb-sharded-topp:1.0.0
+    build: .
+    profiles: ["check"]
+    depends_on:
+      topp-api:
+        condition: service_healthy
+    command: ["python", "scripts/run_long_tail.py", "--base-url", "http://topp-api:8000", "--out", "/out/long_tail_result.docker.json"]
+    volumes:
+      - ./examples/long_tail:/out
+    restart: "no"

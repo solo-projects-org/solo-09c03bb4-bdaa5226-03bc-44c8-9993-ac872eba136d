@@ -1,0 +1,141 @@
+{
+  "batch_id": "long-tail-sample-20261209",
+  "sample_meta": {
+    "kind": "long-tail-edge-case",
+    "description": "Batch with a decoding position (id=2) whose first-ranked token (token 0) already has full-vocabulary probability >= p=0.90. Its top-p nucleus is a single token, so the per-word scores passed from top-p to the sampling/normalization stage number 1, fewer than the full vocabulary (256); the aggregator still receives all 256 raw shard scores for the position.",
+    "special_position_id": 2,
+    "special_label": "long-tail-peak",
+    "special_p": 0.9,
+    "special_top_token_id": 0,
+    "special_top1_probability": 0.9609649732424593,
+    "special_nucleus_size": 1,
+    "tie_position_id": 3,
+    "tie_token_ids": [
+      20,
+      21
+    ],
+    "tie_p": 0.061132383381167554,
+    "vocab_size": 256,
+    "required_cuts": [
+      {
+        "shard_size": 32
+      },
+      {
+        "shard_size": 64
+      },
+      {
+        "shard_size": 128
+      },
+      {
+        "shard_size": 17
+      },
+      {
+        "shard_count": 7
+      },
+      {
+        "shard_size": 256
+      }
+    ],
+    "order_modes": [
+      "sorted",
+      "reverse",
+      "completion",
+      "shuffle"
+    ],
+    "prob_abs_tol": 1e-08
+  },
+  "items": [
+    {
+      "id": 0,
+      "label": "context-broad",
+      "p": 0.8,
+      "features": [
+        0.761869,
+        -0.395504,
+        0.81354,
+        0.085648,
+        0.859757,
+        -0.061783,
+        -0.834414,
+        -0.883064,
+        0.059367,
+        -0.207572,
+        0.885733,
+        0.165961,
+        -0.381525,
+        -0.37555,
+        -0.363645,
+        0.0
+      ]
+    },
+    {
+      "id": 1,
+      "label": "context-medium",
+      "p": 0.6,
+      "features": [
+        0.482963,
+        -0.074065,
+        -0.362502,
+        0.349106,
+        0.128988,
+        -0.233113,
+        0.888773,
+        0.293109,
+        0.149705,
+        -0.318984,
+        -0.26848,
+        0.574574,
+        0.049398,
+        -0.026251,
+        0.329243,
+        0.0
+      ]
+    },
+    {
+      "id": 2,
+      "label": "long-tail-peak",
+      "p": 0.9,
+      "features": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "id": 3,
+      "label": "tie-order",
+      "p": 0.061132383381167554,
+      "features": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  ]
+}
